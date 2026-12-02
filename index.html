@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fatsa Oto Elektrik &amp; Klima Gazı Dolumu | Sayılı Oto Elektrik - Hüseyin &amp; Efe Sayılı</title>
-  <meta name="description" content="Fatsa Sayılı Oto Elektrik - Hüseyin Sayılı &amp; Efe Sayılı. Fatsa Özel Sanayi Sitesi (Balaman)'da oto elektrik, bilgisayarlı klima gazı dolumu, Yiğit &amp; Bosch Akü ve kalorifer petek temizleme. Tel: 0543 545 44 10 / 0544 283 57 19">
-  <meta name="keywords" content="Fatsa oto elektrik, Fatsa klima gazı dolumu, Sayılı Oto Elektrik, Hüseyin Sayılı, Efe Sayılı, Fatsa akü takviye, Fatsa kalorifer petek temizleme, Özel Sanayi Balaman">
+  <meta name="description" content="Fatsa Sayılı Oto Elektrik - Hüseyin Sayılı &amp; Efe Sayılı. Fatsa Özel Sanayi Sitesi (Bolaman)'da oto elektrik, bilgisayarlı klima gazı dolumu, Yiğit &amp; Bosch Akü ve kalorifer petek temizleme. Tel: 0543 545 44 10 / 0544 283 57 19">
+  <meta name="keywords" content="Fatsa oto elektrik, Fatsa klima gazı dolumu, Sayılı Oto Elektrik, Hüseyin Sayılı, Efe Sayılı, Fatsa akü takviye, Fatsa kalorifer petek temizleme, Özel Sanayi Bolaman">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#121417">
 
@@ -22,7 +22,7 @@
     "telephone": ["+905435454410", "+905442835719"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Özel Sanayi Sitesi (Balaman), Konakbaşı, Berk Sokak No:48 / No:636/A",
+      "streetAddress": "Özel Sanayi Sitesi (Bolaman), Konakbaşı, Berk Sokak No:48 / No:636/A",
       "addressLocality": "Fatsa",
       "addressRegion": "Ordu",
       "postalCode": "52400",
@@ -288,28 +288,28 @@
         radial-gradient(circle at 15% 85%, rgba(2, 136, 209, 0.12), transparent 45%),
         var(--bg-carbon);
       color: #ffffff;
-      padding: 36px 0 48px;
+      padding: 18px 0 40px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 20px;
       align-items: center;
     }
 
     .google-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background-color: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 7px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #f3f4f6;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
     .stars {
@@ -320,11 +320,11 @@
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.6vw, 3.3rem);
+      font-size: clamp(1.6rem, 5.5vw, 3.25rem);
       font-weight: 800;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.01em;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .hero h1 span {
@@ -332,17 +332,26 @@
     }
 
     .hero-desc {
-      font-size: 1.06rem;
+      font-size: 0.96rem;
       color: #cbd5e1;
       max-width: 540px;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions .btn {
+      padding: 13px 12px;
+      font-size: 0.9rem;
+    }
+
+    .hero-actions .btn-ghost {
+      grid-column: 1 / -1;
     }
 
     .btn {
@@ -403,13 +412,14 @@
 
     /* Gerçek Dükkan Fotoğrafı Çerçevesi */
     .hero-media {
+      order: -1;
       position: relative;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
       background: linear-gradient(135deg, #1f242c 0%, #121417 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: var(--shadow-lg);
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 5 / 4.2;
     }
 
     .hero-media img {
@@ -1000,8 +1010,22 @@
       .header-cta .cta-short { display: none; }
       .header-cta .cta-full { display: inline; }
       .hero-actions {
+        display: flex;
         flex-direction: row;
         flex-wrap: wrap;
+      }
+      .hero-actions .btn {
+        padding: 15px 24px;
+        font-size: 0.96rem;
+      }
+      .hero-desc {
+        font-size: 1.06rem;
+        margin-bottom: 30px;
+      }
+      .google-badge {
+        font-size: 0.84rem;
+        padding: 7px 14px;
+        margin-bottom: 20px;
       }
       .service-card {
         flex: 0 0 46%;
@@ -1032,6 +1056,11 @@
       .hero-grid {
         grid-template-columns: 1.08fr 0.92fr;
         gap: 54px;
+      }
+      .hero-media {
+        order: 0;
+        border-radius: var(--radius-lg);
+        aspect-ratio: 1 / 1;
       }
       .section { padding: 92px 0; }
       .service-card {
@@ -1148,12 +1177,12 @@
           <div class="hero-media-fallback" aria-hidden="true">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="1.8" style="margin-bottom:12px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <strong style="font-size:1.15rem;color:#fff;">SAYILI OTO ELEKTRİK</strong>
-            <span style="font-size:0.86rem;color:#9ca3af;">Özel Sanayi Sitesi (Balaman) • Fatsa</span>
+            <span style="font-size:0.86rem;color:#9ca3af;">Özel Sanayi Sitesi (Bolaman) • Fatsa</span>
           </div>
           <div class="hero-media-caption">
             <div>
               <strong>SAYILI OTO ELEKTRİK</strong>
-              <span>Özel Sanayi Sitesi (Balaman), Fatsa</span>
+              <span>Özel Sanayi Sitesi (Bolaman), Fatsa</span>
             </div>
             <span class="caption-pill">Hüseyin &amp; Efe Usta</span>
           </div>
@@ -1392,7 +1421,7 @@
           <span class="section-eyebrow">Konum &amp; Yol Tarifi</span>
           <h2 class="section-title">Fatsa Özel Sanayi Sitesi’ndeyiz</h2>
           <p class="section-subtitle">
-            Balaman mevkiindeki dükkanımıza tek tıkla navigasyon başlatabilirsiniz.
+            Bolaman mevkiindeki dükkanımıza tek tıkla navigasyon başlatabilirsiniz.
           </p>
         </div>
 
@@ -1405,7 +1434,7 @@
                 </div>
                 <div>
                   <small>Açık Adres</small>
-                  <strong>Özel Sanayi Sitesi (Balaman), Konakbaşı, Berk Sokak No:48 / No:636/A, 52400 Fatsa / Ordu</strong>
+                  <strong>Özel Sanayi Sitesi (Bolaman), Konakbaşı, Berk Sokak No:48 / No:636/A, 52400 Fatsa / Ordu</strong>
                 </div>
               </div>
 
@@ -1444,7 +1473,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><strong>FATSA SAYILI OTO ELEKTRİK - KLİMA DOLUMU</strong></div>
-      <div>Özel Sanayi Sitesi (Balaman), Konakbaşı, Berk Sokak No:48 / No:636/A, 52400 Fatsa / Ordu</div>
+      <div>Özel Sanayi Sitesi (Bolaman), Konakbaşı, Berk Sokak No:48 / No:636/A, 52400 Fatsa / Ordu</div>
     </div>
   </footer>
 
