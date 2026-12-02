@@ -715,6 +715,147 @@
       color: var(--navy);
     }
 
+    /* Atölyemiz & Ekipmanlarımız Galeri Carousel + Lightbox */
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 2px 18px;
+      max-width: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .gallery-track::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .gallery-item {
+      flex: 0 0 80%;
+      max-width: 310px;
+      scroll-snap-align: start;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--bg-carbon);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(18, 20, 23, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(10, 12, 15, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: min(94vw, 1080px);
+      max-height: 86vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      object-fit: contain;
+    }
+
+    .lightbox-btn {
+      position: fixed;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-btn:hover {
+      background-color: var(--red);
+    }
+
+    .lightbox-close { top: 16px; right: 16px; font-size: 1.4rem; }
+    .lightbox-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+    .lightbox-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(18, 20, 23, 0.85);
+      color: #e5e7eb;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
     /* Ustalarımız & Doğrudan İletişim Kartları */
     .masters-grid {
       display: grid;
@@ -1031,6 +1172,10 @@
         flex: 0 0 46%;
         max-width: none;
       }
+      .gallery-item {
+        flex: 0 0 44%;
+        max-width: none;
+      }
       .masters-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1066,6 +1211,9 @@
       .service-card {
         flex: 0 0 340px;
       }
+      .gallery-item {
+        flex: 0 0 320px;
+      }
       .proof-grid {
         grid-template-columns: 1fr 1.15fr;
         gap: 48px;
@@ -1100,6 +1248,7 @@
 
       <nav class="nav-links" aria-label="Ana Menü">
         <a href="#hizmetler">Hizmetler</a>
+        <a href="#galeri">Atölyemiz</a>
         <a href="#ustalar">Ustalarımız</a>
         <a href="#yorumlar">Yorumlar</a>
         <a href="#konum">Konum</a>
@@ -1119,6 +1268,7 @@
 
     <nav class="mobile-menu" id="mobileDrawer" aria-label="Mobil Menü">
       <a href="#hizmetler">Hizmetler</a>
+      <a href="#galeri">Atölyemiz &amp; Ekipmanlar</a>
       <a href="#ustalar">Ustalarımız</a>
       <a href="#yorumlar">Yorumlar</a>
       <a href="#konum">Konum</a>
@@ -1330,6 +1480,72 @@
       </div>
     </section>
 
+    <!-- Atölyemiz & Ekipmanlarımız Galeri Bölümü -->
+    <section id="galeri" class="section section-soft">
+      <div class="container">
+        <div class="services-toolbar reveal">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="section-eyebrow">Atölyemiz &amp; Ekipmanlarımız</span>
+            <h2 class="section-title">Gerçek Servis Ortamımız &amp; Cihazlarımız</h2>
+            <p class="section-subtitle">
+              Fotoğrafları yana kaydırabilir, büyütmek için üzerine tıklayabilirsiniz.
+            </p>
+          </div>
+          <div class="scroll-controls">
+            <button type="button" class="scroll-btn" id="galleryPrev" aria-label="Önceki fotoğraflar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="scroll-btn" id="galleryNext" aria-label="Sonraki fotoğraflar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-track reveal" id="galleryTrack">
+          <button type="button" class="gallery-item" data-index="0" aria-label="Atölye fotoğrafı 1 büyüt">
+            <img src="galeri1.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 1" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="1" aria-label="Atölye fotoğrafı 2 büyüt">
+            <img src="galeri2.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 2" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="2" aria-label="Atölye fotoğrafı 3 büyüt">
+            <img src="galeri3.jpg" alt="Sayılı Oto Elektrik iç tabela ve hizmet listesi" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="3" aria-label="Atölye fotoğrafı 4 büyüt">
+            <img src="galeri4.jpg" alt="Bilgisayarlı klima gazı dolum cihazı ile servis" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="4" aria-label="Atölye fotoğrafı 5 büyüt">
+            <img src="galeri5.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 5" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="5" aria-label="Atölye fotoğrafı 6 büyüt">
+            <img src="galeri6.jpg" alt="Klima dolum makinesi ile araç klima bakımı" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="6" aria-label="Atölye fotoğrafı 7 büyüt">
+            <img src="galeri7.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 7" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="7" aria-label="Atölye fotoğrafı 8 büyüt">
+            <img src="galeri8.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 8" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="8" aria-label="Atölye fotoğrafı 9 büyüt">
+            <img src="galeri9.jpg" alt="Sayılı Oto Elektrik klima sistemleri ve hortum pres hizmeti" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+          <button type="button" class="gallery-item" data-index="9" aria-label="Atölye fotoğrafı 10 büyüt">
+            <img src="galeri10.jpg" alt="Sayılı Oto Elektrik atölye ve ekipman görünümü 10" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Ustalarımız & Doğrudan İletişim Kartları -->
     <section id="ustalar" class="section section-soft">
       <div class="container">
@@ -1477,6 +1693,21 @@
     </div>
   </footer>
 
+  <!-- Tam Ekran Galeri Lightbox -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf Büyütme">
+    <button type="button" class="lightbox-btn lightbox-close" id="lbClose" aria-label="Kapat">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Önceki fotoğraf">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lbImg" src="" alt="Büyütülmüş atölye fotoğrafı">
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lbNext" aria-label="Sonraki fotoğraf">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="lightbox-counter" id="lbCounter">1 / 10</div>
+  </div>
+
   <!-- Sade Mobil Alt Sabit Bar -->
   <div class="mobile-bar" aria-label="Hızlı Mobil İletişim">
     <a href="tel:+905435454410" class="call">
@@ -1536,6 +1767,64 @@
           track.scrollBy({ left: 360, behavior: 'smooth' });
         });
       }
+
+      // Galeri yatay kaydırma & Lightbox
+      var gTrack = document.getElementById('galleryTrack');
+      var gPrev = document.getElementById('galleryPrev');
+      var gNext = document.getElementById('galleryNext');
+      if (gTrack && gPrev && gNext) {
+        gPrev.addEventListener('click', function () {
+          gTrack.scrollBy({ left: -340, behavior: 'smooth' });
+        });
+        gNext.addEventListener('click', function () {
+          gTrack.scrollBy({ left: 340, behavior: 'smooth' });
+        });
+      }
+
+      var lb = document.getElementById('galleryLightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCounter = document.getElementById('lbCounter');
+      var lbClose = document.getElementById('lbClose');
+      var lbPrev = document.getElementById('lbPrev');
+      var lbNext = document.getElementById('lbNext');
+      var gItems = document.querySelectorAll('.gallery-item');
+      var currentIdx = 0;
+
+      function openLightbox(idx) {
+        if (!lb || !lbImg || !gItems.length) return;
+        currentIdx = (idx + gItems.length) % gItems.length;
+        var img = gItems[currentIdx].querySelector('img');
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt') || '';
+        if (lbCounter) lbCounter.textContent = (currentIdx + 1) + ' / ' + gItems.length;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lb) return;
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      gItems.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { openLightbox(idx); });
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); openLightbox(currentIdx - 1); });
+      if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); openLightbox(currentIdx + 1); });
+      if (lb) {
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!lb || !lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        else if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
 
       // Scroll reveal animasyonları
       var reveals = document.querySelectorAll('.reveal');
